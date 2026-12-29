@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.sqlite*
+.secret
+.ruff_cache/
+.pytest_cache/
+dist/
+results/
+.DS_Store
