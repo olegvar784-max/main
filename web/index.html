@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Наутилус — поиск пар</title>
+<link rel="stylesheet" href="/web/style.css">
+<script defer src="/web/app.js"></script>
+</head>
+<body>
+<header><nav><strong><span>✦</span> НАУТИЛУС</strong><button id="ranking">Рекорды</button><button id="exit" hidden>Выйти</button></nav></header>
+<main>
+<section id="gate">
+<div class="sea">
+<small>ПО МОТИВАМ РОМАНА ЖЮЛЯ ВЕРНА</small>
+<h1>Тайны глубин</h1>
+<p>Запоминайте обитателей океана и находите пары за как можно меньшее число ходов.</p>
+<svg viewBox="0 0 450 250" aria-hidden="true">
+<defs><g id="fish"><path d="M0 0Q15-12 30 0Q15 12 0 0L-8-7V7Z"/></g></defs>
+<g fill="none" stroke="#90d5cd" opacity=".48"><circle cx="238" cy="135" r="115"/><circle cx="238" cy="135" r="92" stroke-dasharray="2 7" stroke-width="5"/><path d="M0 135H450M238 0V250M30 90Q70 95 92 126T165 172M320 217Q360 167 450 195"/></g>
+<g fill="#8bded3"><use href="#fish" x="30" y="46"/><use href="#fish" x="64" y="67"/><use href="#fish" x="83" y="32"/><use href="#fish" x="372" y="206"/><use href="#fish" x="332" y="225"/></g>
+<g stroke="#092d41" stroke-width="5" stroke-linejoin="round"><path fill="none" stroke="#ffc96b" stroke-width="12" d="M239 98V61H261"/>
+<path fill="#f3a448" d="M195 119L205 86H267L278 125M145 133L96 104V171L145 145Z"/>
+<path fill="#ffd47d" d="M109 138C166 95 304 83 359 138C314 196 168 183 109 138Z"/>
+<path fill="#d77c39" d="M109 138Q246 179 359 138C314 196 168 183 109 138Z"/>
+<g fill="#65c7ce"><circle cx="294" cy="132" r="17"/><circle cx="242" cy="132" r="13"/><circle cx="194" cy="132" r="11"/></g></g>
+<g fill="none" stroke="#bcece4" stroke-width="2"><circle cx="74" cy="132" r="7"/><circle cx="49" cy="115" r="11"/><circle cx="38" cy="154" r="4"/><circle cx="364" cy="83" r="9"/><circle cx="388" cy="58" r="5"/></g>
+</svg></div>
+<form id="auth">
+<h2 id="heading">Вход в игру</h2>
+<label for="login">Логин</label><input id="login" required minlength="3" maxlength="20" pattern="[A-Za-z0-9_]{3,20}" autocomplete="username" aria-describedby="hint">
+<div id="hint">3–20 символов, латиница, цифры и _</div>
+<label for="password">Пароль</label><input type="password" id="password" required minlength="8" maxlength="64" autocomplete="current-password" aria-describedby="hint2">
+<div id="hint2">От 8 до 64 символов</div>
+<button class="primary" id="enter">Войти</button>
+<button type="button" id="mode">Создать аккаунт</button>
+</form>
+</section>
+<section id="play" hidden>
+<div class="line"><div><small id="name"></small><h1>Тайны глубин</h1></div><button id="reset">Новая игра</button></div>
+<div class="layout"><div id="board" aria-label="Игровое поле"></div>
+<aside><small>БОРТОВОЙ ЖУРНАЛ</small>
+<dl><dt>Пары</dt><dd id="pairs"></dd><dt>Ходы</dt><dd id="moves"></dd><dt>Очки</dt><dd id="score"></dd><dt>Рекорд</dt><dd id="best"></dd></dl>
+<p id="info" role="status"></p><p>За пару вы получите 100 очков. Промах вычитает 5 из итоговой суммы. Минимум — 0.</p>
+</aside></div>
+</section>
+<div id="message" role="alert"></div>
+</main>
+<dialog id="records" aria-labelledby="top"><small>ЛУЧШИЕ РЕЗУЛЬТАТЫ</small><h2 id="top">Рекорды экипажа</h2><ol id="list"></ol><button class="primary" id="close">Закрыть</button></dialog>
+</body></html>
