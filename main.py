@@ -59,8 +59,14 @@ with db() as c:
         expires INTEGER, active INTEGER DEFAULT 1);
     CREATE TABLE IF NOT EXISTS progress(
         uid INTEGER PRIMARY KEY REFERENCES users(id), state TEXT,
-        version INTEGER DEFAULT 0, best INTEGER DEFAULT 0);
+        version INTEGER DEFAULT 0, best INTEGER DEFAULT 0, finished INTEGER DEFAULT 0);
     """)
+
+    if "finished" not in {col[1] for col in c.execute("PRAGMA table_info(progress)")}:
+        c.execute("ALTER TABLE progress ADD COLUMN finished INTEGER DEFAULT 0")
+        c.execute(
+            "UPDATE progress SET finished=1 WHERE best>0 OR json_array_length(state,'$.matched')=12"
+        )
 
 
 class Input(BaseModel):
@@ -246,8 +252,8 @@ def change(user, data):
         if snap["won"]:
             b = max(b, snap["score"])
         c.execute(
-            "UPDATE progress SET version=?,state=?,best=? WHERE uid=?",
-            (v + 1, json.dumps(g), b, user["sub"]),
+            "UPDATE progress SET version=?,state=?,best=?,finished=max(finished,?) WHERE uid=?",
+            (v + 1, json.dumps(g), b, int(snap["won"]), user["sub"]),
         )
         return Progress(**snap, version=v + 1, best=b)
 
@@ -268,7 +274,7 @@ def leaders() -> list[Rank]:
         return [
             dict(r)
             for r in c.execute(
-                "SELECT login,best FROM users JOIN progress ON users.id=uid WHERE best>0 ORDER BY best DESC, login LIMIT 10"
+                "SELECT login,best FROM users JOIN progress ON users.id=uid WHERE finished=1 ORDER BY best DESC, login LIMIT 10"
             )
         ]
 
