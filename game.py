@@ -23,10 +23,10 @@ def view(g):
 
 
 def flip(g, i):
-    if i in g["matched"] or i in g["opened"]:
-        raise ValueError("Карта уже открыта")
     if len(g["opened"]) == 2:
         g["opened"] = []
+    if i in g["matched"] or i in g["opened"]:
+        raise ValueError("Карта уже открыта")
     g["opened"].append(i)
     if len(g["opened"]) == 2:
         g["moves"] += 1
