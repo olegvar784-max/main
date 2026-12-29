@@ -68,7 +68,7 @@ class Input(BaseModel):
 
 class Credentials(Input):
     login: str = Field(pattern=r"^[A-Za-z0-9_]{3,20}$")
-    password: str = Field(min_length=8, max_length=64)
+    password: str = Field(min_length=8, max_length=64, pattern=r"\S")
 
 
 class Version(Input):
