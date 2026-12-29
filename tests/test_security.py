@@ -114,3 +114,9 @@ def test_secrets(user):
 def test_error_body(api):
     r = api.post(a + "login", json={"login": "diver", "password": "short42"})
     assert r.status_code == 422 and "short42" not in r.text
+
+
+def test_session_marker(user):
+    assert user.cookies["sea_session"] == "1"
+    assert user.post(a + "logout").status_code == 204
+    assert "sea_session" not in user.cookies and "refresh" not in user.cookies

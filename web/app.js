@@ -116,6 +116,7 @@ $('ranking').onclick=()=>perform(async()=>{
 });
 $('close').onclick=()=>$('records').close();
 perform(async()=>{
+  if(!document.cookie.split("; ").includes("sea_session=1")) return;
   try{await renew();await load();}
   catch(e){if(e.status!==401)throw e;signedOut();}
 });

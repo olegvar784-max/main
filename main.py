@@ -143,6 +143,13 @@ def issue(c, uid, sid, response, old=None):
         path="/api/auth",
         secure=os.getenv("SEA_HTTPS") == "1",
     )
+    response.set_cookie(
+        "sea_session",
+        "1",
+        max_age=LIFE,
+        samesite="strict",
+        secure=os.getenv("SEA_HTTPS") == "1",
+    )
     name = c.execute("SELECT login FROM users WHERE id=?", (uid,)).fetchone()[0]
     return Token(
         id=uid, login=name, access=token("access", ACCESS, secrets.token_hex(16))
@@ -218,6 +225,7 @@ def refresh(response: Response, refresh: str | None = Cookie(None)) -> Token:
 def logout(user: User, response: Response):
     with db() as c:
         c.execute("UPDATE sessions SET active=0 WHERE sid=?", (user["sid"],))
+    response.delete_cookie("sea_session")
     response.delete_cookie("refresh", path="/api/auth")
 
 
