@@ -54,6 +54,7 @@ async function load(){
   render(await request('progress'));
 }
 function render(s){
+  const wasFocused=document.activeElement.closest("#board .card");
   state=s;
   $('gate').hidden=true;
   $('play').hidden=false;
@@ -71,6 +72,7 @@ function render(s){
     card.setAttribute('aria-label','Карта '+(i+1)+', '+(face===null?'закрыта':symbols[face][0])+(done?', пара найдена':''));
     card.innerHTML='<svg viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="#113e50" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.3">'+(face===null?compass:symbols[face][1])+'</svg>';
   });
+  if(wasFocused?.disabled) (s.won ? $("reset") : document.querySelector(".card:enabled")).focus();
 }
 for(let card=0;card<12;card++){
   const el=document.createElement('button');
